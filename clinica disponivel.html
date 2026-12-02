@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sawidi+ — Clínicas próximas de si em Luanda</title>
+
+<meta name="description" content="Encontre clínicas e especialistas próximos de si em Luanda através da Sawidi+.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="clinica disponivel.css">
+
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="navbar-left">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        ☰
+    </button>
+
+    <a href="#" class="logo">
+        <span class="logo-mark"></span>
+       
+        <span>Sawidi<span>+</span></span>
+    </a>
+</div>
+
+<nav class="navbar-center">
+    <a href="papel da sawidi.html" class="active">PAPEL DA SAWIDI</a>
+    <a href="login.html">LABORATÓRIOS</a>
+    
+</nav>
+
+<div class="navbar-right">
+    <button class="btn-outline" id="locationTop">
+        📍 Minha localização
+    </button>
+</div>
+
+
+</header>
+
+<!-- MENU MOBILE -->
+
+<div class="sidebar" id="sidebar">
+
+
+<div class="sidebar-header">
+    <a href="#" class="logo">
+        <span class="logo-mark"></span>
+        <span>Sawidi<span>+</span></span>
+    </a>
+
+    <button class="close-menu" id="closeMenu" aria-label="Fechar menu">
+        ×
+    </button>
+</div>
+
+<nav class="sidebar-nav">
+    <a href="papel da sawidi.html">PAPel da Sawidi</a>
+    <a href="login.html">LABORATÓRIOS</a>
+   
+
+    <button class="sidebar-location" id="locationMobile">
+        📍 Minha localização
+    </button>
+</nav>
+
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+
+<div class="hero-content">
+
+    <div class="hero-copy">
+
+        <span class="eyebrow">
+            SAWIDI+ · LUANDA
+        </span>
+
+        <h1 id="heroTitle">
+            Encontre a clínica certa
+            <em>perto de si.</em>
+        </h1>
+
+        <p id="heroText">
+            Descubra clínicas, especialistas e serviços de saúde
+            próximos da sua localização em Luanda.
+        </p>
+
+        <div class="hero-actions">
+
+           <a href="login.html"><button class="btn-primary" > Encontrar clínicas próximas
+                <span>→</span></button></a> 
+               
+            </button>
+
+           
+
+        </div>
+
+        <div class="hero-info">
+
+            <div>
+                <strong>0</strong>
+                <span>clínicas</span>
+            </div>
+
+            <div>
+                <strong>Luanda</strong>
+                <span>Angola</span>
+            </div>
+
+            <div>
+                <strong>24h</strong>
+                <span>informação disponível</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO VISUAL -->
+
+    <div class="hero-visual">
+
+        <div class="hero-card">
+
+            <div class="hero-card-top">
+                <span class="live-dot"></span>
+                Clínicas perto de si
+            </div>
+
+            <div class="map-placeholder">
+
+                <div class="map-grid"></div>
+
+                <div class="map-road road-1"></div>
+                <div class="map-road road-2"></div>
+                <div class="map-road road-3"></div>
+
+                <div class="map-pin pin-1">+</div>
+                <div class="map-pin pin-2">+</div>
+                <div class="map-pin pin-3">+</div>
+
+                <div class="user-location">
+                    <span></span>
+                </div>
+
+            </div>
+
+            <div class="nearest-card">
+
+                <div class="clinic-icon">+</div>
+
+                <div>
+                    <strong>Clínica próxima</strong>
+                    <span id="nearestText">
+                        Ative a localização para encontrar
+                    </span>
+                </div>
+
+                <span class="distance" id="nearestDistance">
+                    —
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="hero-dots" id="heroDots">
+    <button class="dot active" data-slide="0"></button>
+    <button class="dot" data-slide="1"></button>
+    <button class="dot" data-slide="2"></button>
+</div>
+
+
+</section>
+
+<!-- PESQUISA -->
+
+<section class="search-section">
+
+
+<div class="search-container">
+
+    <div class="search-heading">
+        <span>Pesquisa rápida</span>
+        <h2>O que procura hoje?</h2>
+    </div>
+
+    <div class="search-box">
+
+        <div class="search-input">
+            <span>⌕</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Pesquisar clínica ou especialidade..."
+            >
+        </div>
+
+        <select >
+            <option value="all">Toda Luanda</option>
+            <option value="talatona">Talatona</option>
+            <option value="maianga">Maianga</option>
+            <option value="viana">Viana</option>
+            <option value="kilamba">Kilamba</option>
+            <option value="belas">Belas</option>
+        </select>
+
+        <button class="search-button" id="searchButton">
+            Pesquisar
+        </button>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- CLÍNICAS -->
+
+<section class="clinics-section" id="clinicas">
+
+
+<div class="section-header">
+
+    <div>
+        <span class="section-eyebrow">REDE SAWIDI+</span>
+        <h2>Clínicas perto de si</h2>
+        <p>
+            Encontre uma unidade de saúde de acordo com
+            a sua localização e necessidade.
+        </p>
+    </div>
+
+    <button class="location-button" id="locationButton">
+        📍 Usar minha localização
+    </button>
+
+</div>
+
+
+<div class="clinic-grid" id="clinicGrid">
+
+    <article class="clinic-card"
+             data-location="talatona"
+             data-name="Sawidi Talatona"
+             data-specialty="clinica geral pediatria ginecologia">
+
+        <div class="clinic-image green-image">
+            <span>SAWIDI+</span>
+        </div>
+
+        <div class="clinic-content">
+
+            <div class="clinic-top">
+                <span class="status">
+                    <i></i> Aberta
+                </span>
+
+                <span class="clinic-distance">
+                    1.2 km
+                </span>
+            </div>
+
+            <h3>Sawidi Talatona</h3>
+
+            <p class="address">
+                📍 Via S8, Talatona, Luanda
+            </p>
+
+            <div class="specialties">
+                <span>Clínica Geral</span>
+                <span>Pediatria</span>
+                <span>Ginecologia</span>
+            </div>
+
+           
+        </div>
+
+    </article>
+
+
+    <article class="clinic-card"
+             data-location="maianga"
+             data-name="Sawidi Maianga"
+             data-specialty="dermatologia cardiologia clinica geral">
+
+        <div class="clinic-image light-image">
+            <span>SAWIDI+</span>
+        </div>
+
+        <div class="clinic-content">
+
+            <div class="clinic-top">
+                <span class="status">
+                    <i></i> Aberta
+                </span>
+
+                <span class="clinic-distance">
+                    3.8 km
+                </span>
+            </div>
+
+            <h3>Sawidi Maianga</h3>
+
+            <p class="address">
+                📍 Rua Amílcar Cabral, Maianga
+            </p>
+
+            <div class="specialties">
+                <span>Dermatologia</span>
+                <span>Cardiologia</span>
+            </div>
+
+           
+
+        </div>
+
+    </article>
+
+
+    <article class="clinic-card"
+             data-location="viana"
+             data-name="Sawidi Viana"
+             data-specialty="ginecologia pediatria odontologia">
+
+        <div class="clinic-image dark-image">
+            <span>SAWIDI+</span>
+        </div>
+
+        <div class="clinic-content">
+
+            <div class="clinic-top">
+                <span class="status">
+                    <i></i> Aberta
+                </span>
+
+                <span class="clinic-distance">
+                    7.5 km
+                </span>
+            </div>
+
+            <h3>Sawidi Viana</h3>
+
+            <p class="address">
+                📍 Estrada Nacional 230, Viana
+            </p>
+
+            <div class="specialties">
+                <span>Ginecologia</span>
+                <span>Pediatria</span>
+                <span>Odontologia</span>
+            </div>
+
+            
+
+        </div>
+
+    </article>
+
+
+    <article class="clinic-card"
+             data-location="kilamba"
+             data-name="Sawidi Kilamba"
+             data-specialty="clinica geral cardiologia odontologia">
+
+        <div class="clinic-image mint-image">
+            <span>SAWIDI+</span>
+        </div>
+
+        <div class="clinic-content">
+
+            <div class="clinic-top">
+                <span class="status">
+                    <i></i> Aberta
+                </span>
+
+                <span class="clinic-distance">
+                    10 km
+                </span>
+            </div>
+
+            <h3>Sawidi Kilamba</h3>
+
+            <p class="address">
+                📍 Centralidade do Kilamba
+            </p>
+
+            <div class="specialties">
+                <span>Clínica Geral</span>
+                <span>Cardiologia</span>
+            </div>
+
+           
+        </div>
+
+    </article>
+
+</div>
+
+<div class="no-results" id="noResults">
+    <strong>Nenhuma clínica encontrada.</strong>
+    <span>Tente pesquisar por outra clínica ou localização.</span>
+</div>
+
+
+</section>
+
+<!-- ESPECIALIDADES -->
+
+<section class="specialties-section" id="especialidades">
+
+
+<div class="section-header center">
+
+    <span class="section-eyebrow">ESPECIALIDADES</span>
+
+    <h2>Cuide da sua saúde</h2>
+
+    <p>
+        Encontre profissionais especializados para
+        diferentes necessidades de saúde.
+    </p>
+
+</div>
+
+
+<div class="specialty-grid">
+
+    <button class="specialty-card" data-specialty="clinica geral">
+        <span>✚</span>
+        <strong>Clínica Geral</strong>
+        <small>Avaliação e acompanhamento</small>
+    </button>
+
+    <button class="specialty-card" data-specialty="pediatria">
+        <span>♡</span>
+        <strong>Pediatria</strong>
+        <small>Cuidados para crianças</small>
+    </button>
+
+    <button class="specialty-card" data-specialty="ginecologia">
+        <span>+</span>
+        <strong>Ginecologia</strong>
+        <small>Saúde da mulher</small>
+    </button>
+
+    <button class="specialty-card" data-specialty="cardiologia">
+        <span>♥</span>
+        <strong>Cardiologia</strong>
+        <small>Saúde cardiovascular</small>
+    </button>
+
+    <button class="specialty-card" data-specialty="dermatologia">
+        <span></span>
+        <strong>Dermatologia</strong>
+        <small>Saúde da pele</small>
+    </button>
+
+    <button class="specialty-card" data-specialty="odontologia">
+        <span>◉</span>
+        <strong>Odontologia</strong>
+        <small>Saúde oral</small>
+    </button>
+
+</div>
+
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section">
+
+
+<div class="cta-content">
+
+    <span class="section-eyebrow">
+        PRECISA DE AJUDA?
+    </span>
+
+    <h2>
+        Encontre atendimento
+        <em>mais perto de si.</em>
+    </h2>
+
+    <p>
+        Permita que a Sawidi utilize a sua localização
+        para apresentar clínicas próximas.
+    </p>
+
+   
+
+</div>
+
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="sobre">
+
+
+<div class="footer-brand">
+
+    <a href="#" class="logo">
+        <span class="logo-mark"></span>
+        <span>Sawidi<span>+</span></span>
+    </a>
+
+    <p>
+        Conectando pessoas aos cuidados de saúde
+        certos em Luanda.
+    </p>
+
+</div>
+
+<div class="footer-links">
+
+    <div>
+        <strong>Navegação</strong>
+        <a href="#">Início</a>
+        <a href="#clinicas">Clínicas</a>
+        <a href="#especialidades">Especialidades</a>
+    </div>
+
+    <div>
+        <strong>Contacto</strong>
+        <a href="tel:+244923000000">+244 923 000 000</a>
+        <a href="mailto:contacto@sawidi.com">contacto@sawidi.com</a>
+        <span>Luanda, Angola</span>
+    </div>
+
+</div>
+
+
+</footer>
+
+<div class="toast" id="toast">
+    <span>✓</span>
+    <p id="toastText"></p>
+</div>
+
+<script src="clinica disponivel.js"></script>
+
+</body>
+</html>

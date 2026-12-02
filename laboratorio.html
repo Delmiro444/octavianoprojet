@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sawidi+ — Encontrar clínica disponível</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="laboratorio.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+    ☰
+</button>
+  <div class="navbar-left">
+    <div class="mark"></div>
+    <h2>Sawidi+</h2>
+  </div>
+  <div class="navbar-center">
+    <a href="#" class="active">PACIENTES</a>
+   
+    <a href="#">SOBRE</a>
+   
+  </div>
+  <div class="navbar-right">
+    <a href="index.html"><button>PÁGINA INICIAL</button></a>
+  </div>
+</nav>
+
+<!-- ===== Menu lateral (mobile) ===== -->
+<aside class="sidebar" id="sidebar" aria-hidden="true">
+  <div class="sidebar-header">
+    <div class="mark"></div>
+    <h2>Sawidi+</h2>
+    <button class="close-menu" id="closeMenu" aria-label="Fechar menu">×</button>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="marcar exame.html" class="sidebar-link active">
+      <span>🩺</span><span>PACIENTES</span>
+    </a>
+    
+    
+    <a href="#" class="sidebar-link">
+      <span>ℹ️</span><span>SOBRE</span>
+    </a>
+    <a href="index.html" class="sidebar-link schedule">
+      <span>📅</span><span>PÁGINA INICAL</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- Fundo escuro por trás do menu lateral -->
+<div class="overlay" id="overlay"></div>
+
+
+
+<main>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            Saúde & bem estar
+        </span>
+
+        <h1>
+            Encontre um Laboratório médico 
+            <em>disponível para si.</em>
+        </h1>
+
+        <p>
+            Informe os seus dados e escolha o tipo de consulta.
+            O Sawidi irá procurar as clínicas com disponibilidade
+            para atendê-lo.
+        </p>
+
+    </section>
+
+
+    <!-- ================= FORMULÁRIO ================= -->
+
+    <section class="booking-card">
+
+        <h2 class="card-title">
+            Comece a sua marcação
+        </h2>
+
+        <p class="card-description">
+            Não precisa de criar uma conta. Informe apenas os seus
+            dados e diga-nos que tipo de atendimento procura.
+        </p>
+
+
+        <form id="bookingForm">
+
+
+              <!-- LABORATÓRIO -->
+
+            <div class="form-group">
+
+                <label for="especialidade">
+                    Laboratório en Luanda?
+                </label>
+
+                <select
+                    id="especialidade"
+                    name="especialidade"
+                    required
+                >
+
+                    <option value="" disabled selected>
+                        Selecione um laboratório
+                    </option>
+
+                    <option value="Clínica Geral">
+                        Laboratório imbondeiro 50
+                    </option>
+
+                    <option value="Pediatria">
+                        Laboratório Jean Piaget
+                    </option>
+
+                    <option value="Ginecologia">
+                        Laboratório Lucrécia Paím
+                    </option>
+
+                    <option value="Cardiologia">
+                        Laboratório San Miguel
+                    </option>
+
+                   
+
+                </select>
+
+            </div>
+
+
+
+            <!-- NOME -->
+
+            <div class="form-group">
+
+                <label for="nome">
+                    Nome completo
+                </label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Ex: Maria João dos Santos"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- BILHETE -->
+
+            <div class="form-group">
+
+                <label for="bilhete">
+                    Número do Bilhete de Identidade
+                </label>
+
+                <input
+                    type="text"
+                    id="bilhete"
+                    name="bilhete"
+                    placeholder="Ex: 009876543LA045"
+                    maxlength="30"
+                    required
+                >
+
+                <span class="hint">
+                    O bilhete é utilizado para identificar o paciente.
+                </span>
+
+            </div>
+
+
+            <!-- TELEFONE -->
+
+            <div class="form-group">
+
+                <label for="telefone">
+                    Telefone
+                </label>
+
+                <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    placeholder="+244 9XX XXX XXX"
+                    autocomplete="tel"
+                    required
+                >
+
+                <span class="hint">
+                    Usaremos este número para confirmar a marcação.
+                </span>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                    <span style="font-weight:400;color:#87958e;">
+                        (opcional)
+                    </span>
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Ex: maria@email.com"
+                    autocomplete="email"
+                >
+
+            </div>
+
+
+          
+            <!-- BOTÃO -->
+
+            <button
+                type="submit"
+                class="search-button"
+                id="searchButton"
+            >
+                Encontrar laboratório disponíveis →
+            </button>
+
+        </form>
+
+
+        <!-- MENSAGEM -->
+
+        <div
+            class="message"
+            id="message"
+        ></div>
+
+    </section>
+
+
+    <!-- ================= RESULTADOS ================= -->
+
+    <section id="results">
+
+        <h2 class="results-title">
+            Clínicas disponíveis
+        </h2>
+
+        <p
+            class="results-description"
+            id="resultsDescription"
+        >
+            Encontrámos estas opções para si.
+        </p>
+
+        <div
+            class="clinic-list"
+            id="clinicList"
+        ></div>
+
+    </section>
+
+</main>
+
+
+<!-- O JavaScript será ligado aqui -->
+
+<script src="laboratorio.js"></script>
+
+</body>
+</html>
+

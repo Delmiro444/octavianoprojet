@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sawidi+ — Encontrar clínica disponível</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #146b47;
+            --green-dark: #0d4a31;
+            --green-light: #e8f4ee;
+            --green-border: #c9e3d4;
+            --text: #173226;
+            --muted: #65766d;
+            --white: #ffffff;
+            --border: #e1e9e4;
+            --shadow: 0 20px 50px rgba(13, 74, 49, .12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Public Sans", sans-serif;
+            background: #f8fbf9;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            height: 76px;
+            background: var(--white);
+            border-bottom: 1px solid #edf2ef;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6vw;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            color: var(--green-dark);
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+            background: var(--green);
+
+            position: relative;
+        }
+
+        .logo-mark::after {
+            content: "+";
+
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-text {
+            font-family: "Fraunces", serif;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .logo-text span {
+            color: var(--green);
+        }
+
+        .header-info {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ================= MAIN ================= */
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+
+            padding: 70px 24px 100px;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 45px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+
+            color: var(--green);
+            background: var(--green-light);
+
+            padding: 7px 14px;
+            border-radius: 999px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: .08em;
+            text-transform: uppercase;
+
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: "Fraunces", serif;
+
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.05;
+
+            color: var(--text);
+
+            margin-bottom: 18px;
+        }
+
+        h1 em {
+            color: var(--green);
+            font-style: italic;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* ================= CARD ================= */
+
+        .booking-card {
+            max-width: 720px;
+            margin: 0 auto;
+
+            background: var(--white);
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            padding: 35px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-family: "Fraunces", serif;
+            font-size: 25px;
+
+            margin-bottom: 7px;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+
+            margin-bottom: 28px;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+
+            border: 1.5px solid var(--border);
+            border-radius: 11px;
+
+            padding: 14px 15px;
+
+            background: white;
+
+            font-family: "Public Sans", sans-serif;
+            font-size: 15px;
+
+            color: var(--text);
+
+            outline: none;
+
+            transition: .2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--green);
+
+            box-shadow:
+                0 0 0 3px rgba(20, 107, 71, .10);
+        }
+
+        .hint {
+            display: block;
+
+            margin-top: 7px;
+
+            color: #87958e;
+
+            font-size: 12px;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .search-button {
+            width: 100%;
+
+            border: none;
+            border-radius: 999px;
+
+            padding: 15px 22px;
+
+            background: var(--green);
+            color: white;
+
+            font-family: "Public Sans", sans-serif;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+            margin-top: 5px;
+        }
+
+        .search-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+        }
+
+        .search-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ================= RESULTS ================= */
+
+        #results {
+            max-width: 900px;
+
+            margin: 45px auto 0;
+
+            display: none;
+        }
+
+        .results-title {
+            font-family: "Fraunces", serif;
+
+            font-size: 27px;
+
+            margin-bottom: 7px;
+        }
+
+        .results-description {
+            color: var(--muted);
+            font-size: 14px;
+
+            margin-bottom: 20px;
+        }
+
+        .clinic-list {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+
+            gap: 16px;
+        }
+
+        .clinic {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            box-shadow: 0 8px 25px rgba(13, 74, 49, .07);
+        }
+
+        .clinic-name {
+            font-family: "Fraunces", serif;
+
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+        .clinic-address {
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 15px;
+        }
+
+        .doctor {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .schedule {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .available {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 7px;
+
+            color: var(--green-dark);
+
+            background: var(--green-light);
+
+            border-radius: 999px;
+
+            padding: 6px 10px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            margin-bottom: 14px;
+        }
+
+        .available::before {
+            content: "";
+
+            width: 7px;
+            height: 7px;
+
+            background: #25a866;
+
+            border-radius: 50%;
+        }
+
+        .clinic-button {
+            width: 100%;
+
+            border: 1px solid var(--green);
+
+            background: white;
+
+            color: var(--green);
+
+            border-radius: 999px;
+
+            padding: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .clinic-button:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        /* ================= MESSAGE ================= */
+
+        .message {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            background: var(--green-light);
+
+            border: 1px solid var(--green-border);
+
+            color: var(--green-dark);
+
+            font-size: 14px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            .header-info {
+                display: none;
+            }
+
+            main {
+                padding: 45px 18px 70px;
+            }
+
+            .booking-card {
+                padding: 24px 20px;
+                border-radius: 18px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="#" class="logo">
+
+        <span class="logo-mark"></span>
+
+        <span class="logo-text">
+            Sawidi<span>+</span>
+        </span>
+
+    </a>
+
+    <div class="header-info">
+        Encontre uma clínica disponível para si
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            Saúde & bem estar
+        </span>
+
+        <h1>
+            Encontre uma clínica
+            <em>disponível para si.</em>
+        </h1>
+
+        <p>
+            Informe os seus dados e escolha o tipo de consulta.
+            O Sawidi irá procurar as clínicas com disponibilidade
+            para atendê-lo.
+        </p>
+
+    </section>
+
+
+    <!-- ================= FORMULÁRIO ================= -->
+
+    <section class="booking-card">
+
+        <h2 class="card-title">
+            Comece a sua marcação
+        </h2>
+
+        <p class="card-description">
+            Não precisa de criar uma conta. Informe apenas os seus
+            dados e diga-nos que tipo de atendimento procura.
+        </p>
+
+
+        <form id="bookingForm">
+
+
+              <!-- ESPECIALIDADE -->
+
+            <div class="form-group">
+
+                <label for="especialidade">
+                    Que consulta precisa?
+                </label>
+
+                <select
+                    id="especialidade"
+                    name="especialidade"
+                    required
+                >
+
+                    <option value="" disabled selected>
+                        Selecione uma especialidade
+                    </option>
+
+                    <option value="Clínica Geral">
+                        Clínica Geral
+                    </option>
+
+                    <option value="Pediatria">
+                        Pediatria
+                    </option>
+
+                    <option value="Ginecologia">
+                        Ginecologia
+                    </option>
+
+                    <option value="Cardiologia">
+                        Cardiologia
+                    </option>
+
+                    <option value="Dermatologia">
+                        Dermatologia
+                    </option>
+
+                    <option value="Odontologia">
+                        Odontologia
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- NOME -->
+
+            <div class="form-group">
+
+                <label for="nome">
+                    Nome completo
+                </label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Ex: Maria João dos Santos"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- BILHETE -->
+
+            <div class="form-group">
+
+                <label for="bilhete">
+                    Número do Bilhete de Identidade
+                </label>
+
+                <input
+                    type="text"
+                    id="bilhete"
+                    name="bilhete"
+                    placeholder="Ex: 009876543LA045"
+                    maxlength="30"
+                    required
+                >
+
+                <span class="hint">
+                    O bilhete é utilizado para identificar o paciente.
+                </span>
+
+            </div>
+
+
+            <!-- TELEFONE -->
+
+            <div class="form-group">
+
+                <label for="telefone">
+                    Telefone
+                </label>
+
+                <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    placeholder="+244 9XX XXX XXX"
+                    autocomplete="tel"
+                    required
+                >
+
+                <span class="hint">
+                    Usaremos este número para confirmar a marcação.
+                </span>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                    <span style="font-weight:400;color:#87958e;">
+                        (opcional)
+                    </span>
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Ex: maria@email.com"
+                    autocomplete="email"
+                >
+
+            </div>
+
+
+          
+            <!-- BOTÃO -->
+
+            <button
+                type="submit"
+                class="search-button"
+                id="searchButton"
+            >
+                Encontrar exame disponíveis →
+            </button>
+
+        </form>
+
+
+        <!-- MENSAGEM -->
+
+        <div
+            class="message"
+            id="message"
+        ></div>
+
+    </section>
+
+
+    <!-- ================= RESULTADOS ================= -->
+
+    <section id="results">
+
+        <h2 class="results-title">
+            Clínicas disponíveis
+        </h2>
+
+        <p
+            class="results-description"
+            id="resultsDescription"
+        >
+            Encontrámos estas opções para si.
+        </p>
+
+        <div
+            class="clinic-list"
+            id="clinicList"
+        ></div>
+
+    </section>
+
+</main>
+
+
+<!-- O JavaScript será ligado aqui -->
+
+
+
+</body>
+</html>
+

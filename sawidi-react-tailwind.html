@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00594a" />
+  <title>Sawidi+ — Encontre o especialista certo para si</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { sawidi: { 950:'#023f38', 900:'#00594a', 800:'#006b5a', 700:'#00806a', 600:'#039a7f', 500:'#00a884', 100:'#dff6ef', 50:'#f2fbf8' } },
+        fontFamily: { sans: ['Public Sans','Arial','sans-serif'], display: ['Fraunces','Georgia','serif'] },
+        boxShadow: { soft: '0 18px 55px rgba(0,70,58,.10)' }
+      }}
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; font-family:'Public Sans',Arial,sans-serif; color:#183b35; background:#fff; }
+    button, input, select { font:inherit; }
+    .hero-pattern { background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px); background-size:22px 22px; }
+    .hero-blob { position:absolute; border-radius:9999px; filter:blur(1px); opacity:.18; pointer-events:none; }
+    .slide-enter { animation:slideIn .55s ease both; }
+    @keyframes slideIn { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:translateY(0) } }
+    .content-card img { transition:transform .65s ease; }
+    .content-card:hover img { transform:scale(1.045); }
+    .chat-scroll { scrollbar-width:thin; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const slides = [
+  { place:'Sawidi Talatona', title:'Nova ala de pediatria já a receber marcações.', desc:'Consultórios pensados para crianças, com atendimento pediátrico completo e acompanhamento de crescimento.', tag:'Aberto · 24h–24h', icon:'child', bg:'from-[#00594a] via-[#00806a] to-[#039a7f]' },
+  { place:'Sawidi Kilamba', title:'Check-up cardiovascular gratuito em agosto.', desc:'Avaliação de rotina com eletrocardiograma incluído para todos os pacientes que agendarem este mês.', tag:'Vagas limitadas', icon:'heart', bg:'from-[#054a52] via-[#037d6e] to-[#00a68b]' },
+  { place:'Sawidi Maianga', title:'Cuidados de pele com dermatologistas dedicados.', desc:'Da acne aos tratamentos estéticos, a nossa equipa acompanha a saúde da sua pele em todas as fases.', tag:'Marcação 100% grátis', icon:'drop', bg:'from-[#023f45] via-[#00695c] to-[#019984]' },
+  { place:'Sawidi Viana', title:'Acompanhamento pré-natal do 1.º ao 9.º mês.', desc:'Ginecologia e obstetrícia com equipa dedicada para acompanhar cada etapa da gravidez com segurança.', tag:'Aberto · 24h–24h', icon:'medical', bg:'from-[#0a4438] via-[#02705d] to-[#00a37f]' }
+];
+
+const sections = [
+  { title:'UMA REDE DE CLÍNICAS', image:'img3.jpg', alt:'Rede de clínicas', paragraphs:[
+    'Construímos para si uma rede de conexão de clínicas pronta para atendimento sem sair de casa. Em qualquer parte do mundo, qualquer pessoa pode aderir a este serviço da Sawidi.',
+    'A Sawidi existe para juntar as clínicas mais próximas, localizadas em Angola, num sistema de marcação de consultas grátis.',
+    'Esta plataforma permite ao usuário ter acesso à marcação de consultas e exames médicos, podendo também encontrar laboratórios disponíveis 100% grátis.'
+  ]},
+  { title:'SALAS 100% APTAS', image:'img5.jpg', alt:'Instalações clínicas', paragraphs:[
+    'A plataforma Sawidi une as clínicas com condições 100% aprovadas pela Inspeção Geral do Trabalho, proporcionando condições apropriadas para os pacientes.',
+    'Transformamos assim a plataforma numa solução que facilita o desenvolvimento da saúde no território angolano, apresentando à sociedade os melhores lugares em Luanda para cuidar da saúde.',
+    'O paciente deve cadastrar-se na nossa plataforma antes de poder fazer a marcação de consultas 100% grátis.'
+  ]},
+  { title:'MÉDICOS AUTORIZADOS', image:'img1.jpg', alt:'Profissional de saúde', paragraphs:[
+    'A Sawidi só aceita contratos com clínicas onde os médicos estejam autorizados a exercer a função, mediante comprovação da carteira profissional.',
+    'Mantendo assim a confiança dos nossos pacientes e usuários, teremos também o painel dos médicos com as habilidades técnicas de cada profissional.',
+    'A Sawidi simplesmente conecta médicos, hospitais e laboratórios disponíveis para qualquer usuário no mundo marcar consultas em Angola 100% grátis e online. A Sawidi não é um hospital, mas sim uma plataforma de marcação de saúde online e grátis.'
+  ]},
+  { title:'VACINAS PARA AS CRIANÇAS', image:'img6.jpg', alt:'Vacinação infantil', paragraphs:[
+    'Encontre também marcação de vacinas 100% grátis nas clínicas próximas de si, em Luanda. Não deixe de vacinar a sua criança: encontre o tipo de vacina aqui na nossa plataforma.',
+    'Existem diferentes tipos de vacinas disponíveis na plataforma Sawidi. Prevenir possíveis doenças é muito importante, uma vez que a saúde é a coisa mais valiosa que temos.',
+    'Conheça as clínicas que disponibilizam marcação de vacinas para si e para a sua família.'
+  ]},
+  { title:'CONSULTAS INFANTIS', image:'img15.jpg', alt:'Consulta infantil', paragraphs:[
+    'Clínicas com reconhecimento a nível nacional para o acompanhamento das crianças. A criança é o futuro de amanhã: encontre clínicas com técnicos preparados para cuidar da saúde infantil.',
+    'Conheça as clínicas que disponibilizam serviços de acompanhamento e consultas para si e para a sua família.'
+  ]},
+  { title:'LABORATÓRIOS PERTO DE SI', image:'img17.jpg', alt:'Laboratório de análises', paragraphs:[
+    'Encontre laboratórios com reconhecimento a nível nacional para a realização de exames e acompanhamento da sua saúde.',
+    'Conheça os laboratórios disponíveis na plataforma Sawidi e encontre uma opção conveniente para si e para a sua família.'
+  ]}
+];
+
+function Icon({name, className='w-7 h-7'}) {
+  const common = { fill:'none', stroke:'currentColor', strokeWidth:1.6, strokeLinecap:'round', strokeLinejoin:'round' };
+  const paths = {
+    child:<><circle cx="12" cy="7" r="3.5"/><path d="M5 21c.8-4 3.1-6 7-6s6.2 2 7 6"/><path d="M9 11.5 7 14m8-2.5 2 2.5"/></>,
+    heart:<><path d="M20.8 8.6c0 4.5-8.8 10-8.8 10s-8.8-5.5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/><path d="M3.5 11h3l1.5-3 2 5 1.5-3h4"/></>,
+    drop:<path d="M12 2c4 3 7 6.5 7 11a7 7 0 1 1-14 0c0-4.5 3-8 7-11Z"/>,
+    medical:<><circle cx="12" cy="8" r="5"/><path d="M12 13v8M9 18h6"/></>,
+    search:<><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></>,
+    arrow:<><path d="M5 12h14M13 6l6 6-6 6"/></>,
+    close:<path d="m6 6 12 12M18 6 6 18"/>,
+    menu:<path d="M4 7h16M4 12h16M4 17h16"/>,
+    chat:<><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.8 8.8 0 0 1-3.5-.7L4 20l1.5-4A7.1 7.1 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></>,
+    send:<><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></>,
+    pin:<><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>
+  };
+  return <svg viewBox="0 0 24 24" className={className} {...common}>{paths[name] || paths.medical}</svg>;
+}
+
+function App(){
+  const [menuOpen,setMenuOpen] = useState(false);
+  const [slide,setSlide] = useState(0);
+  const [chatOpen,setChatOpen] = useState(false);
+  const [message,setMessage] = useState('');
+  const [messages,setMessages] = useState([{from:'bot',text:'👋 Olá! Bem-vindo à Sawidi. Sou o assistente virtual da plataforma. Como posso ajudá-lo?'}]);
+  const [query,setQuery] = useState('');
+  const [area,setArea] = useState('all');
+  const [notice,setNotice] = useState('');
+
+  useEffect(()=>{ const timer=setInterval(()=>setSlide(s=>(s+1)%slides.length),6500); return ()=>clearInterval(timer); },[]);
+  const current=slides[slide];
+  const changeSlide=(n)=>setSlide((n+slides.length)%slides.length);
+  const submitSearch=(e)=>{e.preventDefault();setNotice(query.trim() ? `Pesquisa preparada: “${query.trim()}”${area!=='all'?' · '+area:''}.` : 'Escreva uma clínica ou especialidade para pesquisar.');};
+  const sendMessage=(text=message)=>{
+    const value=text.trim(); if(!value)return;
+    setMessages(prev=>[...prev,{from:'user',text:value},{from:'bot',text:'Obrigado pela sua mensagem. Para continuar, consulte as clínicas disponíveis ou fale connosco pelo WhatsApp.'}]);
+    setMessage('');
+  };
+  const navLinks=[['EXAMES MÉDICOS','login.html'],['LABORATÓRIOS','login.html'],['ENCONTRAR CLÍNICAS','clinica disponivel.html']];
+  return <div className="overflow-hidden">
+    <header className="sticky top-0 z-40 border-b border-sawidi-100 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+        <a href="#" className="flex items-center gap-3 no-underline">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-sawidi-900 to-sawidi-500 text-white shadow-lg shadow-sawidi-900/20"><Icon name="medical" className="h-6 w-6"/></span>
+          <span className="font-display text-2xl font-bold tracking-tight text-sawidi-950">Sawidi<span className="text-sawidi-600">+</span></span>
+        </a>
+        <nav className="hidden items-center gap-8 lg:flex">
+          {navLinks.map(([label,href],i)=><a key={label} href={href} className={`text-[11px] font-extrabold tracking-[.13em] transition hover:text-sawidi-600 ${i===0?'text-sawidi-700':'text-slate-600'}`}>{label}</a>)}
+        </nav>
+        <div className="hidden lg:block"><a href="login.html" className="rounded-full bg-sawidi-900 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sawidi-900/15 transition hover:-translate-y-0.5 hover:bg-sawidi-800">Agendar consulta <span className="ml-2">↗</span></a></div>
+        <button onClick={()=>setMenuOpen(true)} aria-label="Abrir menu" aria-expanded={menuOpen} className="grid h-11 w-11 place-items-center rounded-xl border border-sawidi-100 text-sawidi-900 lg:hidden"><Icon name="menu"/></button>
+      </div>
+    </header>
+
+    {menuOpen && <div className="fixed inset-0 z-50 lg:hidden">
+      <button className="absolute inset-0 bg-slate-950/50" aria-label="Fechar menu" onClick={()=>setMenuOpen(false)}></button>
+      <aside className="absolute right-0 top-0 flex h-full w-[min(88%,360px)] flex-col bg-white p-6 shadow-2xl">
+        <div className="mb-12 flex items-center justify-between"><span className="font-display text-2xl font-bold text-sawidi-950">Sawidi<span className="text-sawidi-600">+</span></span><button onClick={()=>setMenuOpen(false)} aria-label="Fechar menu" className="rounded-xl bg-sawidi-50 p-2 text-sawidi-900"><Icon name="close"/></button></div>
+        <nav className="flex flex-col gap-2">{navLinks.map(([label,href])=><a key={label} href={href} onClick={()=>setMenuOpen(false)} className="rounded-xl px-4 py-4 text-sm font-bold text-slate-700 hover:bg-sawidi-50 hover:text-sawidi-800">{label}</a>)}
+          <a href="clinica disponivel.html" onClick={()=>setMenuOpen(false)} className="mt-4 rounded-xl bg-sawidi-900 px-4 py-4 text-center text-sm font-bold text-white">Encontrar clínicas</a>
+          <a href="login.html" onClick={()=>setMenuOpen(false)} className="rounded-xl border border-sawidi-200 px-4 py-4 text-center text-sm font-bold text-sawidi-900">Agendar consulta</a>
+        </nav>
+        <p className="mt-auto text-xs leading-6 text-slate-400">A sua saúde, mais perto de si.</p>
+      </aside>
+    </div>}
+
+    <main>
+      <section className={`relative isolate overflow-hidden bg-gradient-to-br ${current.bg} text-white transition-colors duration-700`}>
+        <div className="hero-pattern absolute inset-0 opacity-60"></div>
+        <div className="hero-blob -right-24 -top-36 h-[420px] w-[420px] border-[70px] border-white"></div>
+        <div className="hero-blob -bottom-56 left-[34%] h-[480px] w-[480px] bg-white"></div>
+        <div className="relative mx-auto grid min-h-[570px] max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_.9fr] md:px-8 lg:py-20">
+          <div key={slide} className="slide-enter max-w-2xl">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold tracking-[.14em] text-white/90 backdrop-blur"><span className="h-2 w-2 rounded-full bg-emerald-300"></span>{current.place}</div>
+            <h1 className="font-display text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.65rem]">{current.title}</h1>
+            <p className="mt-6 max-w-xl text-base leading-8 text-white/80 sm:text-lg">{current.desc}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href="login.html" className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-extrabold text-sawidi-900 shadow-xl transition hover:-translate-y-1">Agendar agora <Icon name="arrow" className="h-4 w-4"/></a>
+              <span className="rounded-full border border-white/30 bg-white/10 px-4 py-3 text-xs font-bold text-white backdrop-blur">{current.tag}</span>
+            </div>
+            <div className="mt-12 flex items-center gap-3">
+              {slides.map((s,i)=><button key={s.place} onClick={()=>setSlide(i)} aria-label={`Ver destaque ${i+1}`} className={`h-1.5 rounded-full transition-all ${i===slide?'w-10 bg-white':'w-5 bg-white/40 hover:bg-white/70'}`}/>)}
+              <span className="ml-2 text-xs font-semibold tracking-widest text-white/65">0{slide+1} / 0{slides.length}</span>
+            </div>
+          </div>
+          <div className="relative mx-auto flex w-full max-w-[470px] items-center justify-center py-5">
+            <div className="absolute h-[340px] w-[340px] rounded-full border border-white/20 sm:h-[420px] sm:w-[420px]"></div>
+            <div className="absolute h-[275px] w-[275px] rounded-full border border-white/20 sm:h-[350px] sm:w-[350px]"></div>
+            <div className="relative grid h-[245px] w-[245px] place-items-center rounded-[42%_58%_55%_45%/45%_42%_58%_55%] bg-white/15 shadow-2xl shadow-slate-950/15 ring-1 ring-white/30 backdrop-blur-sm sm:h-[310px] sm:w-[310px]">
+              <div className="grid h-36 w-36 place-items-center rounded-[2.5rem] bg-white text-sawidi-800 shadow-2xl sm:h-44 sm:w-44"><Icon name={current.icon} className="h-20 w-20 sm:h-24 sm:w-24"/></div>
+            </div>
+            <div className="absolute bottom-5 right-0 rounded-2xl border border-white/30 bg-white/95 px-4 py-3 text-sawidi-950 shadow-xl sm:right-2"><div className="text-xs font-bold text-sawidi-700">SAWIDI+</div><div className="text-sm font-extrabold">Saúde perto de si</div></div>
+            <button onClick={()=>changeSlide(slide-1)} aria-label="Destaque anterior" className="absolute left-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/25">‹</button>
+            <button onClick={()=>changeSlide(slide+1)} aria-label="Destaque seguinte" className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/25">›</button>
+          </div>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 h-10 bg-white" style={{clipPath:'ellipse(58% 48% at 50% 100%)'}}></div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 lg:py-24">
+        <div className="mb-12 max-w-2xl">
+          <span className="text-xs font-extrabold tracking-[.2em] text-sawidi-600">O ECOSSISTEMA SAWIDI</span>
+          <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-sawidi-950 sm:text-4xl">Cuidados de saúde mais simples, acessíveis e próximos.</h2>
+          <p className="mt-4 text-base leading-7 text-slate-500">Conheça as vantagens de uma plataforma que aproxima pacientes, clínicas, médicos e laboratórios.</p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {sections.map((item,i)=><article key={item.title} className={`content-card group grid overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-xl ${i%2===1?'md:[&>div:first-child]:order-2':''}`}>
+            <div className="relative min-h-[230px] overflow-hidden bg-sawidi-50 sm:min-h-[270px]">
+              <img src={item.image} alt={item.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" onError={e=>{e.currentTarget.style.display='none';}}/>
+              <div className="absolute inset-0 bg-gradient-to-t from-sawidi-950/35 to-transparent"></div>
+              <span className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-2xl bg-white/90 font-display text-lg font-bold text-sawidi-800 shadow-lg">0{i+1}</span>
+            </div>
+            <div className="flex flex-col justify-center p-7 sm:p-9">
+              <span className="text-[10px] font-extrabold tracking-[.2em] text-sawidi-600">SAWIDI · CUIDAR É APROXIMAR</span>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-sawidi-950">{item.title}</h3>
+              <div className="mt-4 space-y-3 text-sm leading-7 text-slate-500">{item.paragraphs.map((p,j)=><p key={j}>{p}</p>)}</div>
+            </div>
+          </article>)}
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-sawidi-50 px-5 py-16 md:px-8 lg:py-20">
+        <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full border-[45px] border-sawidi-100/80"></div>
+        <div className="relative mx-auto max-w-5xl">
+          <div className="mx-auto mb-8 max-w-xl text-center">
+            <span className="text-xs font-extrabold tracking-[.2em] text-sawidi-600">ENCONTRE O QUE PROCURA</span>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-sawidi-950 sm:text-4xl">Ver clínicas disponíveis</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-500">Pesquise por clínica, especialidade ou localização.</p>
+          </div>
+          <form onSubmit={submitSearch} className="grid gap-3 rounded-3xl border border-white bg-white p-3 shadow-soft sm:grid-cols-[1fr_190px_auto] sm:rounded-full sm:p-3">
+            <label className="flex min-h-12 items-center gap-3 px-4"><Icon name="search" className="h-5 w-5 shrink-0 text-sawidi-600"/><input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Pesquisar clínica ou especialidade..." className="w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"/></label>
+            <select value={area} onChange={e=>setArea(e.target.value)} aria-label="Selecionar localização" className="min-h-12 rounded-full border border-slate-100 bg-sawidi-50 px-4 text-sm font-semibold text-slate-600 outline-none focus:border-sawidi-500"><option value="all">Toda Luanda</option><option value="Talatona">Talatona</option><option value="Maianga">Maianga</option><option value="Viana">Viana</option><option value="Kilamba">Kilamba</option><option value="Belas">Belas</option></select>
+            <button className="min-h-12 rounded-full bg-sawidi-900 px-8 text-sm font-extrabold text-white transition hover:bg-sawidi-700">Pesquisar <span className="ml-2">→</span></button>
+          </form>
+          {notice && <p role="status" className="mt-4 text-center text-sm font-semibold text-sawidi-800">{notice}</p>}
+          <p className="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400"><Icon name="pin" className="h-4 w-4"/> Disponibilidade sujeita à confirmação de cada clínica.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer className="relative overflow-hidden bg-sawidi-950 px-5 pb-10 pt-16 text-white md:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div><a href="#" className="font-display text-3xl font-bold">Sawidi<span className="text-emerald-300">+</span></a><p className="mt-4 max-w-sm text-sm leading-7 text-white/65">Uma plataforma que aproxima pessoas dos serviços de saúde, clínicas, médicos e laboratórios em Angola.</p></div>
+        <div><h3 className="text-xs font-extrabold tracking-[.18em] text-emerald-300">NAVEGAÇÃO</h3><div className="mt-5 flex flex-col gap-3 text-sm text-white/75"><a className="hover:text-white" href="login.html">Exames médicos</a><a className="hover:text-white" href="login.html">Laboratórios</a><a className="hover:text-white" href="clinica disponivel.html">Encontrar clínicas</a></div></div>
+        <div><h3 className="text-xs font-extrabold tracking-[.18em] text-emerald-300">COMECE AGORA</h3><p className="mt-5 text-sm leading-7 text-white/65">Encontre uma clínica e faça o seu pedido de marcação online.</p><a href="login.html" className="mt-4 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-sawidi-950 hover:bg-emerald-100">Agendar consulta ↗</a></div>
+      </div>
+      <div className="mx-auto mt-14 max-w-7xl border-t border-white/15 pt-6 text-center text-xs text-white/50">© 2026 Sawidi+ — Rede de Clínicas em Angola</div>
+      {/* Elemento SVG decorativo no rodapé */}
+      <svg aria-hidden="true" viewBox="0 0 1440 190" preserveAspectRatio="none" className="pointer-events-none absolute bottom-0 left-0 -z-0 h-28 w-full opacity-[.10]">
+        <path d="M0 100 C180 20 300 180 500 100 S820 20 1020 100 S1280 180 1440 70 V190 H0Z" fill="#75e5c2"/>
+        <path d="M0 135 C220 45 350 205 570 125 S900 50 1100 130 S1300 180 1440 105" fill="none" stroke="white" strokeWidth="3"/>
+        <circle cx="180" cy="75" r="22" fill="none" stroke="white" strokeWidth="3"/><path d="M180 61v28M166 75h28" stroke="white" strokeWidth="3" strokeLinecap="round"/>
+        <circle cx="1240" cy="92" r="18" fill="none" stroke="white" strokeWidth="3"/><path d="M1240 81v22M1229 92h22" stroke="white" strokeWidth="3" strokeLinecap="round"/>
+      </svg>
+    </footer>
+
+    <button onClick={()=>setChatOpen(v=>!v)} aria-label={chatOpen?'Fechar chat':'Abrir chat'} className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-sawidi-700 text-white shadow-2xl shadow-sawidi-950/30 transition hover:scale-105 hover:bg-sawidi-600"><Icon name={chatOpen?'close':'chat'} className="h-7 w-7"/></button>
+    {chatOpen && <section aria-label="Assistente Sawidi" className="fixed bottom-24 right-4 z-40 flex h-[min(570px,calc(100vh-130px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-3xl border border-sawidi-100 bg-white shadow-2xl">
+      <div className="flex items-center justify-between bg-sawidi-900 px-5 py-4 text-white"><div><h3 className="font-bold">Sawidi · Assistente virtual</h3><p className="mt-1 flex items-center gap-2 text-xs text-emerald-100"><span className="h-2 w-2 rounded-full bg-emerald-300"></span>Online</p></div><button onClick={()=>setChatOpen(false)} aria-label="Fechar chat" className="rounded-lg p-2 hover:bg-white/10"><Icon name="close" className="h-5 w-5"/></button></div>
+      <div className="chat-scroll flex-1 space-y-4 overflow-y-auto bg-slate-50 p-4">
+        {messages.map((m,i)=><div key={i} className={`flex ${m.from==='user'?'justify-end':'justify-start'}`}><div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.from==='user'?'rounded-br-md bg-sawidi-700 text-white':'rounded-bl-md border border-slate-100 bg-white text-slate-600 shadow-sm'}`}>{m.text}</div></div>)}
+        {messages.length===1 && <div className="flex flex-wrap gap-2">{['Ver consultas disponíveis','Marcar exames','Como se cadastrar na Sawidi','Falar no WhatsApp'].map(t=><button key={t} onClick={()=>sendMessage(t)} className="rounded-full border border-sawidi-200 bg-white px-3 py-2 text-xs font-semibold text-sawidi-800 hover:bg-sawidi-50">{t}</button>)}</div>}
+      </div>
+      <form onSubmit={e=>{e.preventDefault();sendMessage();}} className="flex gap-2 border-t border-slate-100 p-3"><input value={message} onChange={e=>setMessage(e.target.value)} placeholder="Escreva uma mensagem..." className="min-w-0 flex-1 rounded-full bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sawidi-200"/><button aria-label="Enviar mensagem" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sawidi-800 text-white hover:bg-sawidi-700"><Icon name="send" className="h-5 w-5"/></button></form>
+    </section>}
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

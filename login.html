@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Portal CAPASSO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="favicon.PNG" />
+    <style>
+        :root {
+            --input-bg: #ffffff; 
+            --teal-link: #26a69a; 
+            --border-gray: #dce1e7; 
+            --border-blue: #2196F3; 
+            --text-placeholder: #9ba7b3;
+            --capasso-blue: #2b485e; /* Cor exata da imagem */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- VÍDEO DE FUNDO --- */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: -1;
+        }
+
+        /* --- LOGO CLONADA (H1) --- */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo-img {
+            max-width: 180px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 2px 10px rgba(0,0,0,0.4));
+        }
+
+        .logo-h1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .char {
+            font-size: 75px; /* Ajustado para caber bem no card */
+            font-weight: 800;
+            color: var(--capasso-blue);
+            letter-spacing: -2px;
+        }
+
+        /* O triângulo central do A */
+        .triangle-a {
+            width: 62px;
+            height: 65px;
+            margin: 0 4px;
+        }
+
+        .triangle-a svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .subtitle {
+            display: block;
+            font-size: 16px;
+            font-weight: 400;
+            color: #555;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-top: -5px;
+        }
+
+        /* --- CARD DE LOGIN --- */
+        .login-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            width: 390px;
+            padding: 35px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            font-size: 14px;
+            color: #ffffff;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+            font-weight: 400;
+            margin-bottom: 25px;
+            margin-top: 0;
+        }
+
+        /* --- INPUTS --- */
+        .form-group {
+            position: relative;
+            margin-bottom: 12px;
+            display: flex;
+        }
+
+        .form-group input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-gray);
+            border-right: none; 
+            border-radius: 4px 0 0 4px;
+            padding: 12px 15px;
+            font-size: 14px;
+            outline: none;
+            color: #222;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-placeholder);
+        }
+
+        /* --- CAIXA DO ÍCONE --- */
+        .icon-box {
+            background: rgba(255, 255, 255, 0.95); 
+            border: 1px solid var(--border-gray);
+            border-radius: 0 4px 4px 0;
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        /* --- SEU HOVER VERDE --- */
+        .form-group:hover input,
+        .form-group:hover .icon-box {
+            border-color: green;
+        }
+
+        /* ÍCONE DE OLHO */
+        .view-password {
+            position: absolute;
+            right: 55px; 
+            top: 50%;
+            transform: translateY(-50%);
+            color: #000;
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 10;
+        }
+
+        /* --- LINKS --- */
+        .forgot-pass {
+            display: block;
+            margin: 15px 0 20px;
+            color: #ffffff;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        /* --- BOTÃO --- */
+        .btn-connect {
+            width: 100%;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            color: #8c98a5;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-connect:hover {
+            background: rgb(18, 141, 110);
+            border-color: green;
+            color: #ffffff; /* Ajustei para branco para ler melhor no fundo verde */
+        }
+
+        /* --- FOOTER --- */
+        .divider {
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,0.35);
+            margin: 0 0 15px 0;
+        }
+
+        .create-account {
+            font-size: 13px;
+            color: #ffffff;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+        }
+
+        .create-account a {
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <video src="logo.mp4.mp4" class="bg-video" autoplay muted loop playsinline></video>
+    <div class="bg-overlay"></div>
+
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo" class="logo-img">
+    </div>
+
+    <div class="login-box">
+        <h2>Bem-vindo ao Portal da SAWIDI.</h2>
+
+        <form>
+            <div class="form-group">
+                <input type="email" placeholder="Email Address" required>
+                <div class="icon-box">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="pass" placeholder="Password" required>
+                <i class="far fa-eye view-password" onclick="toggle()"></i>
+                <div class="icon-box">
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+
+            <a href="#" class="forgot-pass">Esqueceu sua senha?</a>
+
+            <button type="submit" class="btn-connect">Conecte-se</button>
+        </form>
+
+        <hr class="divider">
+
+        <div class="create-account">
+            Não tem uma conta? <a href="#">Crie uma conta.</a>
+        </div>
+    </div>
+
+    <script>
+        function toggle() {
+            const input = document.getElementById('pass');
+            const icon = document.querySelector('.view-password');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>
